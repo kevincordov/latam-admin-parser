@@ -20,6 +20,28 @@ OUTPUT_SCHEMA = {
     "main_resolutions": "array of strings — the concrete decisions, dispositions or action items",
 }
 
+# Machine-readable form of OUTPUT_SCHEMA, passed to the API as a structured
+# output format. The API constrains generation to this schema, so the response
+# is valid JSON by construction rather than by the model's cooperation.
+OUTPUT_JSON_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "document_type": {"type": "string"},
+        "date": {"type": "string"},
+        "authorities": {"type": "array", "items": {"type": "string"}},
+        "subject": {"type": "string"},
+        "main_resolutions": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": [
+        "document_type",
+        "date",
+        "authorities",
+        "subject",
+        "main_resolutions",
+    ],
+    "additionalProperties": False,
+}
+
 SYSTEM_PROMPT = """\
 You are a document-structuring engine specialized in Latin American public \
 administration. You read the raw text of a single administrative document \
